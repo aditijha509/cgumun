@@ -61,7 +61,7 @@ export const COMMITTEES: Committee[] = [
     track: 'Security & Crisis',
     level: 'Advanced Crisis',
     delegates: 15,
-    chair: 'Elena Vance · Geneva Graduate Institute',
+    chair: 'Claire Moreau · Geneva Graduate Institute',
     agenda: 'Maritime Chokepoints and Subsea Infrastructure Protection in Contestable Waters',
     mandateSummary:
       'Operating under live crisis directives and veto mechanics, fifteen council members must coordinate immediate naval de-escalation while safeguarding global fiber-optic and energy transit corridors.',
@@ -144,7 +144,7 @@ export const COMMITTEES: Committee[] = [
     level: 'Advanced Crisis',
     delegates: 24,
     chair: 'Sofia Al-Mansoor · Oxford Diplomatic Society',
-    agenda: 'Cabinet Room Simulation — October–November 1956 Tripartite Intervention',
+    agenda: 'Cabinet Room Simulation: October–November 1956 Tripartite Intervention',
     mandateSummary:
       'A fast-paced joint crisis cabinet spanning Cairo, London, Paris, Washington, and Moscow, complete with intelligence cables and shifting alliances.',
     keyQuestions: [
@@ -163,25 +163,25 @@ export const SCHEDULE_DAYS: ScheduleDay[] = [
     theme: 'Credentials, Opening Plenary & Agenda Setting',
     items: [
       {
-        time: '08:30 — 10:00',
+        time: '08:30–10:00',
         title: 'Delegate Accreditation & Dossier Pickup',
         venue: 'Grand Rotunda Foyer',
         detail: 'Placard issuance, delegation check-in, and final committee room assignments.',
       },
       {
-        time: '10:30 — 12:00',
+        time: '10:30–12:00',
         title: 'Opening Ceremony & Keynote Address',
         venue: 'Assembly Hall Main Stage',
         detail: 'Official gaveling of the conference by the Secretary-General and multilateral policy address.',
       },
       {
-        time: '13:30 — 17:30',
+        time: '13:30–17:30',
         title: 'Committee Session I: Motioning & General Speakers List',
         venue: 'Assigned Organ Chambers',
         detail: 'Establishment of the agenda order, opening policy statements, and initial bloc formation.',
       },
       {
-        time: '18:30 — 20:30',
+        time: '18:30–20:30',
         title: 'Diplomatic Reception',
         venue: 'Observatory Atrium',
         detail: 'Informal caucus reception for faculty advisors, chairs, and registered delegations.',
@@ -195,19 +195,19 @@ export const SCHEDULE_DAYS: ScheduleDay[] = [
     theme: 'Working Papers, Crisis Updates & Draft Negotiations',
     items: [
       {
-        time: '09:00 — 12:30',
+        time: '09:00–12:30',
         title: 'Committee Session II: Unmoderated Caucusing & Drafting',
         venue: 'Assigned Organ Chambers',
         detail: 'Coalition consolidation, working paper sponsorship, and first crisis cabinet directives.',
       },
       {
-        time: '14:00 — 18:00',
+        time: '14:00–18:00',
         title: 'Committee Session III: Formal Amendments & Midnight Crisis',
         venue: 'Assigned Organ Chambers',
         detail: 'Line-by-line operative clause debate and live intelligence briefings for Crisis organs.',
       },
       {
-        time: '20:00 — 22:30',
+        time: '20:00–22:30',
         title: 'Delegates Assembly & Policy Salon',
         venue: 'Blackstone Lounge',
         detail: 'Evening roundtable with guest foreign-service fellows and senior Secretariat chairs.',
@@ -221,13 +221,13 @@ export const SCHEDULE_DAYS: ScheduleDay[] = [
     theme: 'Voting Procedures, Closing Plenary & Honors',
     items: [
       {
-        time: '09:30 — 13:00',
+        time: '09:30–13:00',
         title: 'Committee Session IV: Final Voting & Division of the Question',
         venue: 'Assigned Organ Chambers',
         detail: 'Roll-call votes on draft resolutions, ICJ judgment reading, and crisis resolution.',
       },
       {
-        time: '14:30 — 16:30',
+        time: '14:30–16:30',
         title: 'Closing Plenary & Presentation of Awards',
         venue: 'Assembly Hall Main Stage',
         detail: 'Summary of adopted resolutions, Best Delegate commendations, and official gavel close.',
@@ -246,7 +246,7 @@ export const SECRETARIAT: SecretariatMember[] = [
       'CGUMUN was founded on a straightforward premise: strip away spectacle and restore procedural rigor, sharp writing, and serious policy inquiry.',
   },
   {
-    initials: 'LK',
+    initials: 'LL',
     name: 'Lucas Lindholm',
     role: 'Under-Secretary-General for Committees',
     affiliation: 'Former Head Chair · European Circuit',
@@ -259,7 +259,7 @@ export const SECRETARIAT: SecretariatMember[] = [
     role: 'Director of Crisis Simulations',
     affiliation: 'Conflict Resolution & Intelligence Studies',
     statement:
-      'Our crisis backroom operates in real time—rewarding precise diplomatic cables, economic leverage, and disciplined coalition building.',
+      'Our crisis backroom operates in real time, rewarding precise diplomatic cables, economic leverage, and disciplined coalition building.',
   },
 ];
 
@@ -274,7 +274,7 @@ export const FAQS: FaqItem[] = [
     id: 'papers',
     question: 'Are position papers mandatory prior to the conference?',
     answer:
-      'Yes. All delegates—except ICJ advocates who submit formal written memorials—must upload a concise one-page position paper seven days before opening plenary to remain eligible for committee commendations.',
+      'Yes. All delegates (except ICJ advocates who submit formal written memorials) must upload a concise one-page position paper seven days before opening plenary to remain eligible for committee commendations.',
   },
   {
     id: 'experience',

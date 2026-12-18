@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+  <!-- Open the center panel down to the curved railing, keeping the podium and microphones. -->
+  <mask id="stage">
+    <rect width="1672" height="941" fill="white"/>
+    <path d="M532 20H1140V642Q1045 611 994 604L996 577L1000 573L992 552H709L702 573L713 577L715 604Q625 620 532 642Z"/>
+    <g fill="none" stroke="white" stroke-width="7" stroke-linecap="round">
+      <path d="M772 555Q770 477 807 466"/>
+      <ellipse cx="815" cy="463" rx="10" ry="6" fill="white"/>
+      <path d="M863 556V540L890 519"/>
+      <path d="M863 537L870 532" stroke-width="12"/>
+    </g>
+  </mask>
+  <rect width="1672" height="941" fill="white" mask="url(#stage)"/>
+</svg>

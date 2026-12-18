@@ -1,9 +1,14 @@
-import { ChevronDown } from 'lucide-react';
-import { useState } from 'react';
 import { FAQS, SECRETARIAT } from '../data/munData';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from './ui/accordion';
+import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
 
 export function SecretariatAndFaq() {
-  const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0].id);
+  const [leadMember, ...otherMembers] = SECRETARIAT;
 
   return (
     <>
@@ -14,42 +19,59 @@ export function SecretariatAndFaq() {
       >
         <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
           <div className="max-w-xl">
-            <p className="text-xs font-medium tracking-[0.14em] text-[#8E8A81] uppercase">
-              03. The Secretariat
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F1EA] text-balance">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F1EA] text-balance">
               Led by seasoned chairs and{' '}
               <em className="font-serif italic font-normal text-[#E5DFD3]">policy fellows.</em>
             </h2>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {SECRETARIAT.map((member) => (
-              <div
-                key={member.name}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#080809] p-6 sm:p-8"
-              >
-                <div>
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {leadMember && (
+              <Card className="flex flex-col justify-between lg:col-span-5">
+                <CardHeader className="pb-0">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#101012] font-mono text-xs font-medium text-[#E5DFD3]">
-                      {member.initials}
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#101012] font-mono text-xs font-medium text-[#E5DFD3]">
+                      {leadMember.initials}
                     </div>
                     <div>
-                      <h3 className="text-base font-medium text-[#F4F1EA]">{member.name}</h3>
-                      <p className="text-xs text-[#8E8A81]">{member.role}</p>
+                      <h3 className="text-lg font-medium text-[#F4F1EA]">{leadMember.name}</h3>
+                      <p className="text-xs text-[#8E8A81]">{leadMember.role}</p>
                     </div>
                   </div>
+                </CardHeader>
 
-                  <p className="mt-6 text-sm leading-relaxed text-[#A19D94]">
-                    “{member.statement}”
+                <CardContent className="pt-8">
+                  <p className="text-base leading-relaxed text-[#D6CFC2]">
+                    “{leadMember.statement}”
                   </p>
-                </div>
+                </CardContent>
 
-                <p className="mt-6 pt-4 border-t border-white/[0.07] text-xs text-[#757168]">
-                  {member.affiliation}
-                </p>
-              </div>
-            ))}
+                <CardFooter className="pt-4 border-t border-white/[0.07]">
+                  <p className="text-xs text-[#757168]">{leadMember.affiliation}</p>
+                </CardFooter>
+              </Card>
+            )}
+
+            <Card className="lg:col-span-7 divide-y divide-white/[0.08]">
+              {otherMembers.map((member) => (
+                <div key={member.name} className="p-6 sm:p-8 flex flex-col gap-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#101012] font-mono text-xs font-medium text-[#E5DFD3]">
+                        {member.initials}
+                      </div>
+                      <div>
+                        <h3 className="text-base font-medium text-[#F4F1EA]">{member.name}</h3>
+                        <p className="text-xs text-[#8E8A81]">{member.role}</p>
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#757168]">{member.affiliation}</p>
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-[#A19D94]">“{member.statement}”</p>
+                </div>
+              ))}
+            </Card>
           </div>
         </div>
       </section>
@@ -59,10 +81,7 @@ export function SecretariatAndFaq() {
         <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="text-xs font-medium tracking-[0.14em] text-[#8E8A81] uppercase">
-                04. Protocol & Logistics
-              </p>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F1EA] text-balance">
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F1EA] text-balance">
                 Essential delegate{' '}
                 <em className="font-serif italic font-normal text-[#E5DFD3]">briefings.</em>
               </h2>
@@ -71,32 +90,20 @@ export function SecretariatAndFaq() {
               </p>
             </div>
 
-            <div className="lg:col-span-8 divide-y divide-white/[0.09] border-t border-b border-white/[0.09]">
-              {FAQS.map((faq) => {
-                const isOpen = openFaqId === faq.id;
-                return (
-                  <div key={faq.id}>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
-                      className="flex w-full items-center justify-between gap-6 py-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F1EA]/60"
-                    >
-                      <span className="text-base font-medium text-[#F4F1EA]">{faq.question}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#8E8A81] transition-transform duration-150 ${
-                          isOpen ? 'rotate-180 text-[#F4F1EA]' : ''
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="pb-6 pr-8 text-sm leading-relaxed text-[#9A958C]">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+            <div className="lg:col-span-8">
+              <Accordion
+                type="single"
+                collapsible
+                defaultValue={FAQS[0].id}
+                className="border-t border-white/[0.09]"
+              >
+                {FAQS.map((faq) => (
+                  <AccordionItem key={faq.id} value={faq.id}>
+                    <AccordionTrigger>{faq.question}</AccordionTrigger>
+                    <AccordionContent>{faq.answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </div>
           </div>
         </div>
