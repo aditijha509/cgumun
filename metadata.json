@@ -1,0 +1,6 @@
+{
+  "name": "Meridian MUN — Model United Nations",
+  "description": "Three days of rigorous debate, crisis simulation, and multilateral negotiation across six specialized United Nations organs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
