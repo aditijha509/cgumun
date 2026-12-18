@@ -1,6 +1,10 @@
 import { Check } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { COMMITTEES } from '../data/munData';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
 
 interface ApplicationSectionProps {
   preselectedCommitteeId: string;
@@ -110,10 +114,7 @@ export function ApplicationSection({ preselectedCommitteeId }: ApplicationSectio
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Framing Copy */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium tracking-[0.14em] text-[#8E8A81] uppercase">
-              05. Delegate Registration
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F1EA] text-balance">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F1EA] text-balance">
               Reserve your seat at the{' '}
               <em className="font-serif italic font-normal text-[#E5DFD3]">podium.</em>
             </h2>
@@ -140,7 +141,7 @@ export function ApplicationSection({ preselectedCommitteeId }: ApplicationSectio
 
           {/* Right Minimalist Black Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-white/[0.1] bg-[#080809] p-6 sm:p-10">
+            <Card className="border-white/[0.1] p-6 sm:p-10">
               {submitted ? (
                 <div className="py-4">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#F4F1EA] text-[#050505]">
@@ -176,86 +177,59 @@ export function ApplicationSection({ preselectedCommitteeId }: ApplicationSectio
                   </div>
 
                   <div className="mt-8">
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="rounded-full border border-white/20 px-5 py-2.5 text-xs font-medium text-[#F4F1EA] hover:border-white/45 hover:bg-white/[0.04] transition-colors cursor-pointer"
-                    >
+                    <Button type="button" variant="outline" size="sm" onClick={handleReset}>
                       Submit Another Application
-                    </button>
+                    </Button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                      <label
-                        htmlFor="delegate-name"
-                        className="block text-xs font-medium text-[#A19D94] mb-2"
-                      >
-                        Full Name
-                      </label>
-                      <input
+                      <Label htmlFor="delegate-name">Full Name</Label>
+                      <Input
                         id="delegate-name"
                         type="text"
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Clara Deschamps"
-                        className="w-full rounded-xl border border-white/[0.12] bg-[#040405] px-4 py-3 text-sm text-[#F4F1EA] placeholder:text-[#524F49] focus:border-[#F4F1EA]/50 focus:outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="delegate-email"
-                        className="block text-xs font-medium text-[#A19D94] mb-2"
-                      >
-                        Email Address
-                      </label>
-                      <input
+                      <Label htmlFor="delegate-email">Email Address</Label>
+                      <Input
                         id="delegate-email"
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="c.deschamps@university.edu"
-                        className="w-full rounded-xl border border-white/[0.12] bg-[#040405] px-4 py-3 text-sm text-[#F4F1EA] placeholder:text-[#524F49] focus:border-[#F4F1EA]/50 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                      <label
-                        htmlFor="delegate-institution"
-                        className="block text-xs font-medium text-[#A19D94] mb-2"
-                      >
-                        Institution / Delegation
-                      </label>
-                      <input
+                      <Label htmlFor="delegate-institution">Institution / Delegation</Label>
+                      <Input
                         id="delegate-institution"
                         type="text"
                         required
                         value={institution}
                         onChange={(e) => setInstitution(e.target.value)}
                         placeholder="University of Geneva MUN Society"
-                        className="w-full rounded-xl border border-white/[0.12] bg-[#040405] px-4 py-3 text-sm text-[#F4F1EA] placeholder:text-[#524F49] focus:border-[#F4F1EA]/50 focus:outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="delegate-experience"
-                        className="block text-xs font-medium text-[#A19D94] mb-2"
-                      >
-                        MUN Experience
-                      </label>
+                      <Label htmlFor="delegate-experience">MUN Experience</Label>
                       <select
                         id="delegate-experience"
                         value={experience}
                         onChange={(e) => setExperience(e.target.value)}
-                        className="w-full rounded-xl border border-white/[0.12] bg-[#040405] px-4 py-3 text-sm text-[#F4F1EA] focus:border-[#F4F1EA]/50 focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-input bg-[#040405] px-4 py-3 text-sm text-[#F4F1EA] focus:border-[#F4F1EA]/50 focus:outline-none transition-colors"
                       >
                         <option value="First-Time (0–1 conferences)">
                           First-Time (0–1 conferences)
@@ -270,40 +244,31 @@ export function ApplicationSection({ preselectedCommitteeId }: ApplicationSectio
 
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
-                      <label
-                        htmlFor="delegate-committee"
-                        className="block text-xs font-medium text-[#A19D94] mb-2"
-                      >
-                        Preferred Committee
-                      </label>
+                      <Label htmlFor="delegate-committee">Preferred Committee</Label>
                       <select
                         id="delegate-committee"
                         value={committeeId}
                         onChange={(e) => setCommitteeId(e.target.value)}
-                        className="w-full rounded-xl border border-white/[0.12] bg-[#040405] px-4 py-3 text-sm text-[#F4F1EA] focus:border-[#F4F1EA]/50 focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-input bg-[#040405] px-4 py-3 text-sm text-[#F4F1EA] focus:border-[#F4F1EA]/50 focus:outline-none transition-colors"
                       >
                         {COMMITTEES.map((committee) => (
                           <option key={committee.id} value={committee.id}>
-                            {committee.code} — {committee.name}
+                            {committee.code}: {committee.name}
                           </option>
                         ))}
                       </select>
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="delegate-portfolio"
-                        className="block text-xs font-medium text-[#A19D94] mb-2"
-                      >
+                      <Label htmlFor="delegate-portfolio">
                         Country / Portfolio Preference (Optional)
-                      </label>
-                      <input
+                      </Label>
+                      <Input
                         id="delegate-portfolio"
                         type="text"
                         value={portfolioPreference}
                         onChange={(e) => setPortfolioPreference(e.target.value)}
                         placeholder="e.g., Norway, Brazil, or Legal Counsel"
-                        className="w-full rounded-xl border border-white/[0.12] bg-[#040405] px-4 py-3 text-sm text-[#F4F1EA] placeholder:text-[#524F49] focus:border-[#F4F1EA]/50 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -321,16 +286,11 @@ export function ApplicationSection({ preselectedCommitteeId }: ApplicationSectio
                     <p className="text-xs text-[#757168]">
                       No payment is collected until committee assignment is confirmed.
                     </p>
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center rounded-full bg-[#F4F1EA] px-7 py-3 text-sm font-semibold text-[#050505] hover:bg-white transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F1EA]"
-                    >
-                      Submit Application
-                    </button>
+                    <Button type="submit">Submit Application</Button>
                   </div>
                 </form>
               )}
-            </div>
+            </Card>
           </div>
         </div>
       </div>

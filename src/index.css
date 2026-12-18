@@ -1,21 +1,74 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+@theme inline {
+  --font-sans: "Google Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root,
+.dark {
+  --background: #030303;
+  --foreground: #f4f1ea;
+  --card: #080809;
+  --card-foreground: #f4f1ea;
+  --popover: #0a0a0b;
+  --popover-foreground: #f4f1ea;
+  --primary: #f4f1ea;
+  --primary-foreground: #050505;
+  --secondary: #101012;
+  --secondary-foreground: #e5dfd3;
+  --muted: #101012;
+  --muted-foreground: #8e8a81;
+  --accent: #141417;
+  --accent-foreground: #f4f1ea;
+  --destructive: #e5989b;
+  --destructive-foreground: #050505;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(244, 241, 234, 0.5);
+  --radius: 0.75rem;
 }
 
 @layer base {
+  * {
+    border-color: var(--border);
+  }
+
   html {
-    background-color: #030303;
-    color: #F4F1EA;
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
   }
 
   body {
-    background-color: #030303;
-    color: #F4F1EA;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
     overflow-x: hidden;
   }
 
@@ -32,6 +85,5 @@
 }
 
 .hero-artwork-mask {
-  -webkit-mask-image: radial-gradient(ellipse 98% 98% at 50% 50%, #000 88%, rgba(0, 0, 0, 0.75) 95%, transparent 100%);
-  mask-image: radial-gradient(ellipse 98% 98% at 50% 50%, #000 88%, rgba(0, 0, 0, 0.75) 95%, transparent 100%);
+  mask: url("/assets/podium-mask.svg") center / 100% 100% no-repeat;
 }

@@ -1,5 +1,6 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from './ui/button';
 
 interface NavbarProps {
   onApplyClick: () => void;
@@ -48,23 +49,26 @@ export function Navbar({ onApplyClick }: NavbarProps) {
 
         {/* Zone 3: 1 primary action */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
+          <Button
             type="button"
+            size="sm"
             onClick={onApplyClick}
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#F4F1EA] px-5 py-2 text-xs font-semibold text-[#050505] hover:bg-white transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F1EA]"
+            className="hidden sm:inline-flex"
           >
             Apply Now
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="icon"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#F4F1EA] hover:bg-white/5 transition-colors cursor-pointer"
+            className="md:hidden h-10 w-10 border-white/15"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -81,16 +85,17 @@ export function Navbar({ onApplyClick }: NavbarProps) {
                 {link.label}
               </a>
             ))}
-            <button
+            <Button
               type="button"
+              size="sm"
               onClick={() => {
                 setMobileOpen(false);
                 onApplyClick();
               }}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-[#F4F1EA] px-5 py-2.5 text-xs font-semibold text-[#050505]"
+              className="mt-2 py-2.5"
             >
               Apply as Delegate
-            </button>
+            </Button>
           </nav>
         </div>
       )}

@@ -1,6 +1,7 @@
 import { ArrowDownRight } from 'lucide-react';
 import { CONFERENCE_METRICS } from '../data/munData';
 import { AnimatedPodiumArtwork } from './AnimatedPodiumArtwork';
+import { Button } from './ui/button';
 
 interface HeroSectionProps {
   onApplyClick: () => void;
@@ -18,7 +19,7 @@ export function HeroSection({ onApplyClick, onExploreClick }: HeroSectionProps) 
 
       <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 lg:min-h-[600px]">
-          {/* Left Visual Column — Full Uncropped 16:9 Artwork with Animated White Line Tracing */}
+          {/* Left Visual Column - Full Uncropped 16:9 Artwork with Rotating Globe */}
           <div className="relative lg:col-span-7 flex items-center justify-center">
             <AnimatedPodiumArtwork />
           </div>
@@ -45,22 +46,14 @@ export function HeroSection({ onApplyClick, onExploreClick }: HeroSectionProps) 
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onApplyClick}
-                className="inline-flex items-center justify-center rounded-full bg-[#F4F1EA] px-7 py-3.5 text-sm font-semibold text-[#050505] hover:bg-white hover:-translate-y-0.5 transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F1EA]"
-              >
+              <Button type="button" onClick={onApplyClick} className="hover:-translate-y-0.5">
                 Apply as Delegate
-              </button>
+              </Button>
 
-              <button
-                type="button"
-                onClick={onExploreClick}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0A0A0B] px-7 py-3.5 text-sm font-medium text-[#F4F1EA] hover:border-white/45 hover:bg-white/[0.04] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F1EA]"
-              >
+              <Button type="button" variant="outline" onClick={onExploreClick}>
                 <span>Explore Committees</span>
                 <ArrowDownRight className="h-4 w-4 text-[#A19D94]" />
-              </button>
+              </Button>
             </div>
           </div>
         </div>
